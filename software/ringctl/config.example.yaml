@@ -1,0 +1,27 @@
+# Copy to config.yaml and edit.
+
+serial:
+  port: /dev/ttyUSB0
+  baud: 115200          # try 9600, 57600, 38400 if you see garbage
+  prompt: "F5->"
+  # Seconds to wait for a response before giving up on a command.
+  timeout: 5
+
+mqtt:
+  enabled: true
+  host: 127.0.0.1
+  port: 1883
+  username: null
+  password: null
+  # Topics are prefixed with this, e.g. ringdoor/front/motion
+  topic_prefix: "ringdoor/front"
+
+http_api:
+  enabled: true
+  host: 0.0.0.0
+  port: 8732
+
+logging:
+  # Every raw serial exchange is logged here regardless of MQTT/parser status.
+  raw_log_dir: ./logs
+  level: INFO

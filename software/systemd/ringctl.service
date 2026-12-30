@@ -1,0 +1,16 @@
+[Unit]
+Description=ringctl - Ring gen-1 doorbell control service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/ringctl-oss/software
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/ringctl-oss/software/.venv/bin/python3 -m ringctl.cli serve --config /home/pi/ringctl-oss/software/ringctl/config.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

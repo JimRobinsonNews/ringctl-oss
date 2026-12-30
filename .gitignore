@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+software/ringctl/config.yaml
+logs/
+*.log
+.DS_Store
